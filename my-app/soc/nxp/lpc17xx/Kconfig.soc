@@ -1,0 +1,28 @@
+config SOC_FAMILY_LPC
+        bool
+
+config SOC_SERIES_LPC17XX
+        bool
+        select SOC_FAMILY_LPC
+        select ARM
+        select CPU_CORTEX_M3
+        select CPU_CORTEX_M_HAS_SYSTICK
+
+config SOC_LPC1768
+        bool
+        select SOC_SERIES_LPC17XX
+
+config SOC_FAMILY
+        default "lpc" if SOC_FAMILY_LPC
+
+config SOC_SERIES
+        default "lpc17xx" if SOC_SERIES_LPC17XX
+
+config SOC
+        default "lpc1768" if SOC_LPC1768
+
+# The size of interruption vector table Nested Vectored Interrupt Controller (NVIC)
+# is calculated with 4 * (16 base exceptions + CONFIG_NUM_IRQS)
+# According to the LPC17xx User manual, the NVIC supports 35 vectored interrupts(IRQ 0 to 34).
+config NUM_IRQS
+        default 35

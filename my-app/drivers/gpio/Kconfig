@@ -1,0 +1,5 @@
+config GPIO_LPC17XX
+	bool "LPC17XX GPIO driver"
+	select GENERIC_GPIO
+	help
+	  Enable the custom LPC17XX GPIO driver for LPC17XX SoC family.

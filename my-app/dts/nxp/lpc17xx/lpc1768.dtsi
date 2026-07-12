@@ -1,0 +1,93 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    #address-cells = <1>;
+    #size-cells = <1>;
+
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        cpu@0 {
+            compatible = "arm,cortex-m3";
+            reg = <0>;
+        };
+    };
+
+    sram0: memory@10000000 {
+        compatible = "mmio-sram";
+        reg = <0x10000000 0x8000>;
+    };
+
+    flash0: flash@0 {
+        compatible = "soc-nv-flash";
+        reg = <0x00000000 0x80000>;
+    };
+
+    soc {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+        nvic: interrupt-controller@e000e100 {
+            compatible = "arm,v7m-nvic";
+            reg = <0xe000e100 0xc00>;
+            interrupt-controller;
+            arm,num-irq-priority-bits = <4>;
+            #interrupt-cells = <2>;
+        };
+
+        systick: timer@e000e010 {
+            compatible = "arm,armv7m-systick";
+            reg = <0xe000e010 0x10>;
+            status = "okay";
+        };
+
+        gpio: gpio@2009c000 {
+            compatible = "nxp,lpc-gpio";
+            reg = <0x2009c000 0x5000>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            gpio0: gpio@0 {
+                compatible = "nxp,lpc-gpio-port";
+                int-source = "pint";
+                gpio-controller;
+                #gpio-cells = <2>;
+                reg = <0>; /* Index 0 -> Address 0x2009C000 */
+            };
+
+            gpio1: gpio@1 {
+                compatible = "nxp,lpc-gpio-port";
+                int-source = "pint";
+                gpio-controller;
+                #gpio-cells = <2>;
+                reg = <1>; /* Index 1 -> Address 0x2009C000 + (1*0x20) */
+            };
+
+            gpio2: gpio@2 {
+                compatible = "nxp,lpc-gpio-port";
+                int-source = "pint";
+                gpio-controller;
+                #gpio-cells = <2>;
+                reg = <2>; /* Index 2 -> Address 0x2009C000 + (2*0x20) */
+            };
+
+            gpio3: gpio@3 {
+                compatible = "nxp,lpc-gpio-port";
+                int-source = "pint";
+                gpio-controller;
+                #gpio-cells = <2>;
+                reg = <3>; /* Index 3 -> Address 0x2009C000 + (3*0x20) */
+            };
+
+            gpio4: gpio@4 {
+                compatible = "nxp,lpc-gpio-port";
+                int-source = "pint";
+                gpio-controller;
+                #gpio-cells = <2>;
+                reg = <4>; /* Index 4 -> Address 0x2009C000 + (4*0x20) */
+            };
+        };
+    };
+};

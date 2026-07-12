@@ -1,0 +1,5 @@
+config BOARD_MBED_LPC1768
+    bool "MBED LPC1768"
+    select SOC_LPC1768
+    help
+      Board configuration for the MBED LPC1768 development board.

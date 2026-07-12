@@ -1,0 +1,16 @@
+description: NXP LPC17XX Fast GPIO controller
+
+compatible: "nxp,gpio-lpc17xx"
+
+include: [base.yaml, gpio-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+  "#gpio-cells":
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags
